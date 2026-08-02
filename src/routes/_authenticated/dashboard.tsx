@@ -323,10 +323,10 @@ function Stat({
 }: {
   icon: React.ElementType;
   label: string;
-  value?: number;
+  value: number | undefined;
   hint: string;
   loading: boolean;
-  accent?: boolean;
+  accent?: boolean | undefined;
 }) {
   return (
     <div className="surface lift p-5">
