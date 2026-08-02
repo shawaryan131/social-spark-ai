@@ -39,7 +39,7 @@ export const Route = createFileRoute("/_authenticated/ai-studio")({
       },
     ],
   }),
-  component: AiStudio;
+  component: AiStudio,
 });
 
 type ToolDef = {
