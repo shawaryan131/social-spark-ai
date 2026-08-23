@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_authenticated/calendar")({
       { property: "og:description", content: "Plan and schedule every post in one place." },
     ],
   }),
-  component: CalendarPage;
+  component: CalendarPage,
 });
 
 const PLATFORMS = ["instagram", "x", "linkedin", "facebook", "tiktok"] as const;
