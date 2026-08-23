@@ -71,9 +71,9 @@ function MediaPage() {
       for (const file of Array.from(files)) {
         if (file.size > 25 * 1024 * 1024) throw new Error(`${file.name} is larger than 25 MB`);
         const path = `${auth.user.id}/${crypto.randomUUID()}-${file.name.replace(/[^\w.-]/g, "_")}`;
-        const { error: upErr } = await supabase.storage.from("media").upload(path, file, {
-          contentType: file.type || undefined,
-        });
+        const { error: upErr } = await supabase.storage
+          .from("media")
+          .upload(path, file, file.type ? { contentType: file.type } : {});
         if (upErr) throw upErr;
         const { error } = await supabase.from("media_assets").insert({
           user_id: auth.user.id,
