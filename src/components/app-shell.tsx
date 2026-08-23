@@ -24,8 +24,8 @@ import { Button } from "@/components/ui/button";
 const NAV = [
   { to: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { to: "/ai-studio", label: "AI Studio", icon: Sparkles },
-  { to: "/dashboard", label: "Calendar", icon: CalendarDays, soon: true },
-  { to: "/dashboard", label: "Media", icon: Images, soon: true },
+  { to: "/calendar", label: "Calendar", icon: CalendarDays },
+  { to: "/media", label: "Media", icon: Images },
   { to: "/dashboard", label: "Analytics", icon: BarChart3, soon: true },
   { to: "/dashboard", label: "Team", icon: Users2, soon: true },
   { to: "/dashboard", label: "Admin", icon: ShieldCheck, soon: true },
