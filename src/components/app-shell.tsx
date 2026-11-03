@@ -26,8 +26,8 @@ const NAV = [
   { to: "/ai-studio", label: "AI Studio", icon: Sparkles },
   { to: "/calendar", label: "Calendar", icon: CalendarDays },
   { to: "/media", label: "Media", icon: Images },
-  { to: "/dashboard", label: "Analytics", icon: BarChart3, soon: true },
-  { to: "/dashboard", label: "Team", icon: Users2, soon: true },
+  { to: "/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/team", label: "Team", icon: Users2 },
   { to: "/dashboard", label: "Admin", icon: ShieldCheck, soon: true },
   { to: "/dashboard", label: "Settings", icon: Settings, soon: true },
 ] as const;
