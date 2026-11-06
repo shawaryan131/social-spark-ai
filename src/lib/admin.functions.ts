@@ -47,10 +47,15 @@ export const getAdminOverview = createServerFn({ method: "POST" })
       supabaseAdmin.from("ai_generations").select("user_id"),
       supabaseAdmin.from("media_assets").select("id", { count: "exact", head: true }),
       supabaseAdmin.from("user_roles").select("user_id,role"),
-      supabaseAdmin.auth.listUsers({ perPage: 500 }),
+      supabaseAdmin.auth.admin.listUsers({ perPage: 500 }),
     ]);
 
-    const profiles = profilesRes.data ?? [];
+    const profiles = (profilesRes.data ?? []) as Array<{
+      id: string;
+      display_name: string | null;
+      ai_credits: number;
+      created_at: string;
+    }>;
     const emailById = new Map<string, string>();
     for (const u of (usersRes.data?.users ?? []) as Array<{ id: string; email?: string }>) {
       if (u.email) emailById.set(u.id, u.email);
@@ -59,11 +64,11 @@ export const getAdminOverview = createServerFn({ method: "POST" })
     for (const r of rolesRes.data ?? []) roleByUser.set(r.user_id, r.role);
 
     const postsByUser = new Map<string, number>();
-    for (const p of postsRes.data ?? []) {
+    for (const p of (postsRes.data ?? []) as Array<{ user_id: string }>) {
       postsByUser.set(p.user_id, (postsByUser.get(p.user_id) ?? 0) + 1);
     }
     const genByUser = new Map<string, number>();
-    for (const g of genRes.data ?? []) {
+    for (const g of (genRes.data ?? []) as Array<{ user_id: string }>) {
       genByUser.set(g.user_id, (genByUser.get(g.user_id) ?? 0) + 1);
     }
 
