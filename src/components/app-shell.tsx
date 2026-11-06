@@ -28,8 +28,8 @@ const NAV = [
   { to: "/media", label: "Media", icon: Images },
   { to: "/analytics", label: "Analytics", icon: BarChart3 },
   { to: "/team", label: "Team", icon: Users2 },
-  { to: "/dashboard", label: "Admin", icon: ShieldCheck, soon: true },
-  { to: "/dashboard", label: "Settings", icon: Settings, soon: true },
+  { to: "/admin", label: "Admin", icon: ShieldCheck },
+  { to: "/settings", label: "Settings", icon: Settings },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
